@@ -1,0 +1,604 @@
+/* ==========================================================================
+   PwnMyBot — custom CSS layered on Tailwind
+   Cards, soft glows, form inputs, and reveal animations.
+   ========================================================================== */
+
+/* ---------- Base ---------- */
+
+html {
+  scroll-behavior: smooth;
+  /* Offset anchor targets so the fixed navbar doesn't cover section headings */
+  scroll-padding-top: 5rem;
+}
+
+body {
+  text-rendering: optimizeLegibility;
+}
+
+/* Visible focus states everywhere */
+:focus-visible {
+  outline: 2px solid #4F9FBC;
+  outline-offset: 2px;
+}
+
+/* Skip link: hidden until focused */
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -100%;
+  z-index: 100;
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  background: #33688A;
+  color: #fff;
+  font-weight: 600;
+}
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* ---------- Navbar ---------- */
+
+#site-header {
+  transition: background-color 0.25s ease, box-shadow 0.25s ease, backdrop-filter 0.25s ease;
+}
+#site-header.scrolled {
+  background: rgba(255, 255, 255, 0.85);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 4px 24px rgba(31, 61, 84, 0.08);
+}
+
+.nav-link {
+  padding: 0.5rem 0.875rem;
+  border-radius: 0.5rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: #2E5672;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+.nav-link:hover {
+  background: #E3F1F8;
+  color: #12293A;
+}
+
+.mobile-link {
+  display: block;
+  padding: 0.75rem 1rem;
+  border-radius: 0.75rem;
+  font-weight: 600;
+  color: #2E5672;
+}
+.mobile-link:hover {
+  background: #F2F9FC;
+  color: #12293A;
+}
+
+/* ---------- Buttons ---------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 0.75rem;
+  padding: 0.75rem 1.375rem;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  line-height: 1.25;
+  transition: background-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+.btn:active {
+  transform: translateY(1px);
+}
+.btn-sm {
+  padding: 0.5rem 1rem;
+  font-size: 0.875rem;
+}
+
+.btn-primary {
+  background: #33688A;
+  color: #fff;
+  box-shadow: 0 6px 18px rgba(51, 104, 138, 0.25);
+}
+.btn-primary:hover {
+  background: #2E5672;
+  box-shadow: 0 8px 24px rgba(51, 104, 138, 0.32);
+}
+.btn-primary:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn-secondary {
+  background: #fff;
+  color: #2E5672;
+  border: 1px solid #C5E3EF;
+  box-shadow: 0 2px 8px rgba(31, 61, 84, 0.05);
+}
+.btn-secondary:hover {
+  background: #F2F9FC;
+  border-color: #9CCFE0;
+  color: #1F3D54;
+}
+
+/* ---------- Typography helpers ---------- */
+
+.eyebrow {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #3B82A3;
+}
+.section-title {
+  margin-top: 0.5rem;
+  font-size: 1.875rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  color: #12293A;
+}
+@media (min-width: 640px) {
+  .section-title {
+    font-size: 2.5rem;
+  }
+}
+.section-lede {
+  margin-top: 1rem;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: #2E5672;
+}
+
+.text-link {
+  font-weight: 600;
+  color: #33688A;
+  text-decoration: underline;
+  text-decoration-color: #9CCFE0;
+  text-underline-offset: 3px;
+  transition: color 0.2s ease, text-decoration-color 0.2s ease;
+}
+.text-link:hover {
+  color: #1F3D54;
+  text-decoration-color: #3B82A3;
+}
+
+/* ---------- Hero ---------- */
+
+.hero-pattern {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  /* Dotted grid + faint circuit lines, CSS only */
+  background-image:
+    linear-gradient(to right, rgba(116, 185, 209, 0.16) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(116, 185, 209, 0.16) 1px, transparent 1px),
+    radial-gradient(circle at 1px 1px, rgba(79, 159, 188, 0.28) 1px, transparent 0);
+  background-size:
+    72px 72px,
+    72px 72px,
+    24px 24px;
+  /* Fade the pattern out toward the bottom so it doesn't fight the content */
+  -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.55) 60%, transparent 100%);
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.55) 60%, transparent 100%);
+}
+
+/* Soft blue glow behind the mascot */
+.hero .reveal:has(img) {
+  position: relative;
+}
+.hero .reveal:has(img)::before {
+  content: "";
+  position: absolute;
+  inset: 10% 5%;
+  border-radius: 9999px;
+  background: radial-gradient(closest-side, rgba(156, 207, 224, 0.55), transparent 75%);
+  filter: blur(24px);
+  z-index: -1;
+}
+
+/* Gentle floating animation for the mascot */
+.float {
+  animation: float 6s ease-in-out infinite;
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-14px); }
+}
+
+/* ---------- Cards ---------- */
+
+.card {
+  display: flex;
+  flex-direction: column;
+  border-radius: 1.25rem;
+  background: #fff;
+  border: 1px solid #E3F1F8;
+  padding: 1.75rem;
+  box-shadow: 0 2px 12px rgba(31, 61, 84, 0.05);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 40px rgba(31, 61, 84, 0.1);
+  border-color: #C5E3EF;
+}
+
+.card-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 0.875rem;
+  background: #F2F9FC;
+  color: #33688A;
+  border: 1px solid #E3F1F8;
+}
+
+/* Flagship card: slightly stronger treatment */
+.card-flagship {
+  border-color: #9CCFE0;
+  box-shadow: 0 8px 32px rgba(116, 185, 209, 0.22);
+}
+.card-flagship:hover {
+  box-shadow: 0 20px 48px rgba(116, 185, 209, 0.3);
+}
+.card-icon-flagship {
+  background: #3B82A3;
+  color: #fff;
+  border-color: #3B82A3;
+}
+
+.card-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  margin-top: auto;
+  padding-top: 1.25rem;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: #33688A;
+}
+.card-link:hover {
+  color: #1F3D54;
+}
+
+/* ---------- AI security: attack list + sample finding ---------- */
+
+.attack-item {
+  display: flex;
+  gap: 0.75rem;
+  padding: 0.875rem 1rem;
+  border-radius: 0.875rem;
+  background: #fff;
+  border: 1px solid #E3F1F8;
+  color: #33688A;
+}
+.attack-item > span {
+  flex-shrink: 0;
+  margin-top: 0.125rem;
+}
+.attack-item strong {
+  display: block;
+  color: #12293A;
+  font-size: 0.9375rem;
+}
+.attack-item div > span {
+  display: block;
+  margin-top: 0.125rem;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: #2E5672;
+}
+
+.finding-card {
+  border-radius: 1.25rem;
+  background: #fff;
+  border: 1px solid #C5E3EF;
+  padding: 1.75rem;
+  box-shadow: 0 12px 40px rgba(116, 185, 209, 0.18);
+}
+.severity-badge {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 9999px;
+  padding: 0.25rem 0.75rem;
+  background: #33688A;
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.finding-row {
+  display: grid;
+  grid-template-columns: 7rem 1fr;
+  gap: 0.75rem;
+}
+.finding-row dt {
+  font-weight: 600;
+  color: #33688A;
+}
+.finding-row dd {
+  color: #1F3D54;
+}
+
+/* ---------- Process timeline ---------- */
+
+.step-card {
+  position: relative;
+  border-radius: 1.25rem;
+  background: #fff;
+  border: 1px solid #E3F1F8;
+  padding: 1.75rem;
+  padding-top: 2.5rem;
+  box-shadow: 0 2px 12px rgba(31, 61, 84, 0.05);
+}
+.step-number {
+  position: absolute;
+  top: 1rem;
+  right: 1.25rem;
+  font-size: 0.875rem;
+  font-weight: 800;
+  color: #9CCFE0;
+}
+.step-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 0.875rem;
+  background: #F2F9FC;
+  color: #33688A;
+  border: 1px solid #E3F1F8;
+}
+
+/* ---------- Deliverables / why us ---------- */
+
+.feature-item {
+  display: flex;
+  gap: 0.875rem;
+}
+.feature-icon {
+  flex-shrink: 0;
+  margin-top: 0.125rem;
+  width: 1.25rem;
+  height: 1.25rem;
+  color: #3B82A3;
+}
+.feature-item strong {
+  display: block;
+  color: #12293A;
+}
+.feature-item div > span {
+  display: block;
+  margin-top: 0.125rem;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: #2E5672;
+}
+
+/* ---------- FAQ ---------- */
+
+.faq-item {
+  border-radius: 1rem;
+  background: #fff;
+  border: 1px solid #E3F1F8;
+  overflow: hidden;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.faq-item[open] {
+  border-color: #9CCFE0;
+  box-shadow: 0 8px 24px rgba(116, 185, 209, 0.14);
+}
+.faq-item summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.125rem 1.375rem;
+  font-weight: 600;
+  color: #12293A;
+  cursor: pointer;
+  list-style: none;
+}
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+.faq-item summary:hover {
+  background: #F2F9FC;
+}
+.faq-chevron {
+  flex-shrink: 0;
+  width: 1.25rem;
+  height: 1.25rem;
+  color: #3B82A3;
+  transition: transform 0.25s ease;
+}
+.faq-item[open] .faq-chevron {
+  transform: rotate(180deg);
+}
+.faq-body {
+  padding: 0 1.375rem 1.25rem;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: #2E5672;
+}
+
+/* ---------- Contact ---------- */
+
+.contact-item {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+  color: #2E5672;
+}
+.contact-icon {
+  flex-shrink: 0;
+  margin-top: 0.125rem;
+  width: 1.25rem;
+  height: 1.25rem;
+  color: #3B82A3;
+}
+
+.form-label {
+  display: block;
+  margin-bottom: 0.375rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #1F3D54;
+}
+.form-input {
+  display: block;
+  width: 100%;
+  border-radius: 0.75rem;
+  border: 1px solid #C5E3EF;
+  background: #fff;
+  padding: 0.625rem 0.875rem;
+  font-size: 0.9375rem;
+  color: #12293A;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.form-input::placeholder {
+  color: #74B9D1;
+}
+.form-input:hover {
+  border-color: #9CCFE0;
+}
+.form-input:focus {
+  outline: none;
+  border-color: #4F9FBC;
+  box-shadow: 0 0 0 4px rgba(116, 185, 209, 0.25);
+}
+textarea.form-input {
+  resize: vertical;
+  min-height: 7rem;
+}
+select.form-input {
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2333688A' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.875rem center;
+  padding-right: 2.5rem;
+}
+
+/* Invalid state (set by JS via aria-invalid) */
+.form-input[aria-invalid="true"] {
+  border-color: #33688A;
+  box-shadow: 0 0 0 4px rgba(51, 104, 138, 0.15);
+}
+.form-error {
+  display: none;
+  margin-top: 0.375rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #2E5672;
+}
+.form-error.is-visible {
+  display: block;
+}
+
+/* Honeypot: visually hidden, still focusable by nothing */
+.hp-field {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+/* Submit button loading state */
+.btn .btn-spinner {
+  display: none;
+  width: 1.125rem;
+  height: 1.125rem;
+  border-radius: 9999px;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  border-top-color: #fff;
+  animation: spin 0.8s linear infinite;
+}
+.btn.is-loading .btn-spinner {
+  display: inline-block;
+}
+.btn.is-loading .btn-label {
+  opacity: 0.85;
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Status messages */
+.form-status {
+  display: none;
+  margin-top: 1.25rem;
+  border-radius: 0.875rem;
+  padding: 0.875rem 1.125rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+.form-status--error {
+  background: #F2F9FC;
+  border: 1px solid #9CCFE0;
+  color: #1F3D54;
+}
+.form-status--success {
+  background: #E3F1F8;
+  border: 1px solid #9CCFE0;
+  color: #1F3D54;
+}
+.form-status.is-visible {
+  display: block;
+}
+
+/* ---------- Footer ---------- */
+
+.footer-link {
+  color: #2E5672;
+  transition: color 0.2s ease;
+}
+.footer-link:hover {
+  color: #12293A;
+}
+
+/* ---------- Scroll reveal ---------- */
+
+/* Content is visible by default. Only hide it once JS adds the `js` class to <html>. */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+.js .reveal.revealed {
+  opacity: 1;
+  transform: none;
+}
+
+/* Respect reduced motion: no reveal animation, no floating, no smooth scroll */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .js .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .float {
+    animation: none;
+  }
+  .card,
+  .btn,
+  .faq-chevron,
+  #site-header {
+    transition: none;
+  }
+  .card:hover {
+    transform: none;
+  }
+}

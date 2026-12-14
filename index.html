@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- SEO -->
+  <title>PwnMyBot — AI &amp; Application Penetration Testing</title>
+  <meta name="description" content="PwnMyBot is a security research and penetration testing firm. We test AI chatbots and LLM applications, web apps and APIs, and mobile apps so you can fix weaknesses before attackers find them." />
+  <link rel="canonical" href="https://pwnmybot.github.io/" />
+  <meta name="robots" content="index, follow" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="PwnMyBot" />
+  <meta property="og:title" content="PwnMyBot — AI &amp; Application Penetration Testing" />
+  <meta property="og:description" content="Penetration testing for AI chatbots and LLM applications, web apps and APIs, and mobile apps. Authorized testing only, with clear reporting and a free retest." />
+  <meta property="og:url" content="https://pwnmybot.github.io/" />
+  <meta property="og:image" content="https://pwnmybot.github.io/img/robot.png" />
+  <meta property="og:image:alt" content="PwnMyBot mascot: a friendly retro robot with a key in his chest" />
+
+  <!-- Twitter card -->
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="PwnMyBot — AI &amp; Application Penetration Testing" />
+  <meta name="twitter:description" content="Penetration testing for AI chatbots and LLM applications, web apps and APIs, and mobile apps. Authorized testing only, with clear reporting and a free retest." />
+  <meta name="twitter:image" content="https://pwnmybot.github.io/img/robot.png" />
+  <meta name="twitter:image:alt" content="PwnMyBot mascot: a friendly retro robot with a key in his chest" />
+
+  <!-- Icons -->
+  <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="64x64" href="img/favicon-64.png" />
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png" />
+
+  <!-- Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" />
+
+  <!-- Tailwind CSS via CDN (Play CDN). The custom "bot" palette is defined below. -->
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    // Custom palette: "bot" — soft light blue, 50 (palest) to 950 (deepest).
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            bot: {
+              50: '#F2F9FC',
+              100: '#E3F1F8',
+              200: '#C5E3EF',
+              300: '#9CCFE0',
+              400: '#74B9D1',
+              500: '#4F9FBC',
+              600: '#3B82A3',
+              700: '#33688A',
+              800: '#2E5672',
+              900: '#1F3D54',
+              950: '#12293A'
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Custom CSS layered on Tailwind -->
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- Structured data (Organization + ProfessionalService). Replace the bracketed placeholder values. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://pwnmybot.github.io/#organization",
+        "name": "PwnMyBot",
+        "url": "https://pwnmybot.github.io/",
+        "logo": "https://pwnmybot.github.io/img/robot-head.png",
+        "email": "[CONTACT EMAIL]",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "[LOCATION]",
+          "addressCountry": "[COUNTRY]"
+        }
+      },
+      {
+        "@type": "ProfessionalService",
+        "name": "PwnMyBot",
+        "description": "Security research and penetration testing firm specializing in AI chatbot and LLM application security, web application and API security, and mobile application security.",
+        "url": "https://pwnmybot.github.io/",
+        "image": "https://pwnmybot.github.io/img/robot.png",
+        "provider": { "@id": "https://pwnmybot.github.io/#organization" },
+        "email": "[CONTACT EMAIL]",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "[LOCATION]",
+          "addressCountry": "[COUNTRY]"
+        },
+        "areaServed": "Worldwide",
+        "makesOffer": [
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "AI chatbot and LLM application penetration testing" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Web application and API penetration testing" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Mobile application penetration testing (iOS and Android)" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Security research, red teaming, and secure code review" } }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+
+<body class="bg-white font-sans text-bot-900 antialiased">
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <!-- ============ NAVBAR ============ -->
+  <header id="site-header" class="fixed inset-x-0 top-0 z-50">
+    <nav id="site-nav" aria-label="Main" class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
+      <a href="#main" class="flex items-center gap-2.5" aria-label="PwnMyBot home">
+        <img src="img/robot-head.png" alt="" width="40" height="40" class="h-10 w-10" />
+        <span class="text-lg font-extrabold tracking-tight text-bot-950">PwnMyBot</span>
+      </a>
+
+      <div class="hidden items-center gap-1 md:flex">
+        <a href="#services" class="nav-link">Services</a>
+        <a href="#ai-security" class="nav-link">AI Security</a>
+        <a href="#process" class="nav-link">Process</a>
+        <a href="#faq" class="nav-link">FAQ</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </div>
+
+      <div class="hidden md:block">
+        <a href="#contact" class="btn btn-primary btn-sm">Get a Quote</a>
+      </div>
+
+      <button type="button" id="menu-toggle" class="inline-flex items-center justify-center rounded-lg p-2 text-bot-800 hover:bg-bot-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-bot-500 md:hidden" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+        <span data-lucide="menu" class="block h-6 w-6"></span>
+      </button>
+    </nav>
+
+    <div id="mobile-menu" class="hidden md:hidden">
+      <div class="mx-4 mb-4 rounded-2xl border border-bot-100 bg-white px-4 py-3 shadow-lg">
+        <ul class="flex flex-col gap-1">
+          <li><a href="#services" class="mobile-link">Services</a></li>
+          <li><a href="#ai-security" class="mobile-link">AI Security</a></li>
+          <li><a href="#process" class="mobile-link">Process</a></li>
+          <li><a href="#faq" class="mobile-link">FAQ</a></li>
+          <li><a href="#contact" class="mobile-link">Contact</a></li>
+          <li class="pt-2"><a href="#contact" class="btn btn-primary w-full">Get a Quote</a></li>
+        </ul>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ============ HERO ============ -->
+    <section class="hero relative overflow-hidden bg-bot-50 pb-16 pt-32 sm:pb-24 sm:pt-40" aria-labelledby="hero-title">
+      <div class="hero-pattern" aria-hidden="true"></div>
+
+      <div class="relative mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:gap-8 lg:px-8">
+        <div class="lg:col-span-7">
+          <p class="reveal mb-5 inline-flex items-center gap-2 rounded-full border border-bot-200 bg-white px-4 py-1.5 text-sm font-semibold text-bot-700">
+            <span data-lucide="shield-check" class="h-4 w-4"></span>
+            Authorized testing only
+          </p>
+          <h1 id="hero-title" class="reveal text-4xl font-black leading-[1.05] tracking-tight text-bot-950 sm:text-5xl lg:text-6xl">
+            We break your bots so attackers can't.
+          </h1>
+          <p class="reveal mt-6 max-w-xl text-lg font-medium leading-relaxed text-bot-800 sm:text-xl">
+            PwnMyBot is a security research and penetration testing firm. We find the weaknesses in your AI chatbots, web apps, and mobile apps before someone else does.
+          </p>
+          <div class="reveal mt-8 flex flex-col gap-3 sm:flex-row">
+            <a href="#contact" class="btn btn-primary">
+              Request a Pentest
+              <span data-lucide="arrow-right" class="h-4 w-4"></span>
+            </a>
+            <a href="#services" class="btn btn-secondary">See Our Services</a>
+          </div>
+        </div>
+
+        <div class="reveal lg:col-span-5">
+          <img src="img/robot.png" alt="PwnMyBot mascot: a friendly retro robot with a key in his chest, looking pleasantly surprised" width="800" height="800" class="float mx-auto w-64 sm:w-80 lg:w-full" />
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SERVICES ============ -->
+    <section id="services" class="py-20 sm:py-28" aria-labelledby="services-title">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="reveal mx-auto max-w-2xl text-center">
+          <p class="eyebrow">Services</p>
+          <h2 id="services-title" class="section-title">What we test</h2>
+          <p class="section-lede">Four practice areas, one goal: find what's exploitable and tell you exactly how to fix it.</p>
+        </div>
+
+        <div class="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
+          <article class="reveal card card-flagship">
+            <div class="card-icon card-icon-flagship"><span data-lucide="bot" class="h-6 w-6"></span></div>
+            <p class="mt-5 text-xs font-bold uppercase tracking-widest text-bot-600">Flagship</p>
+            <h3 class="mt-1 text-xl font-bold text-bot-950">AI Chatbots &amp; LLM Apps</h3>
+            <p class="mt-3 text-sm leading-relaxed text-bot-800">Penetration testing for chatbots, agents, and LLM-powered features. We test for prompt injection, jailbreaks, system prompt leakage, data exfiltration, and insecure tool and agent use, mapped to the OWASP Top 10 for LLM Applications.</p>
+            <a href="#ai-security" class="card-link">Explore AI security <span data-lucide="arrow-right" class="h-4 w-4"></span></a>
+          </article>
+
+          <article class="reveal card">
+            <div class="card-icon"><span data-lucide="globe" class="h-6 w-6"></span></div>
+            <h3 class="mt-5 text-xl font-bold text-bot-950">Web Apps &amp; APIs</h3>
+            <p class="mt-3 text-sm leading-relaxed text-bot-800">Penetration testing for web applications and APIs, with a focus on authentication and authorization flaws, business logic abuse, and the OWASP Top 10.</p>
+                        <a href="#contact" class="card-link">Scope a web app test <span data-lucide="arrow-right" class="h-4 w-4"></span></a>
+          </article>
+
+          <article class="reveal card">
+            <div class="card-icon"><span data-lucide="smartphone" class="h-6 w-6"></span></div>
+            <h3 class="mt-5 text-xl font-bold text-bot-950">Mobile Apps</h3>
+            <p class="mt-3 text-sm leading-relaxed text-bot-800">iOS and Android penetration testing covering insecure storage, transport security, reverse engineering, and API abuse.</p>
+                        <a href="#contact" class="card-link">Scope a mobile test <span data-lucide="arrow-right" class="h-4 w-4"></span></a>
+          </article>
+
+          <article class="reveal card">
+            <div class="card-icon"><span data-lucide="flask-conical" class="h-6 w-6"></span></div>
+            <h3 class="mt-5 text-xl font-bold text-bot-950">Security Research &amp; Red Teaming</h3>
+            <p class="mt-3 text-sm leading-relaxed text-bot-800">Vulnerability research, red team engagements, secure code review, cloud and infrastructure assessments, and threat modeling.</p>
+                        <a href="#contact" class="card-link">Discuss a red team engagement <span data-lucide="arrow-right" class="h-4 w-4"></span></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ AI SECURITY SPOTLIGHT ============ -->
+    <section id="ai-security" class="bg-bot-50 py-20 sm:py-28" aria-labelledby="ai-title">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="reveal mx-auto max-w-2xl text-center">
+          <p class="eyebrow">AI security</p>
+          <h2 id="ai-title" class="section-title">Chatbots and agents are a new attack surface</h2>
+          <p class="section-lede">An LLM application doesn't just run your code. It reads untrusted text from users, documents, and the web, and it may act on it. That means a sentence can be an exploit.</p>
+        </div>
+
+        <div class="mt-12 grid grid-cols-1 gap-8 lg:grid-cols-12">
+          <div class="lg:col-span-7">
+            <h3 class="reveal text-lg font-bold text-bot-950">What we test</h3>
+            <ul class="reveal mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <li class="attack-item">
+                <span data-lucide="message-square-warning" class="h-5 w-5"></span>
+                <div><strong>Prompt injection</strong><span>Direct and indirect, including injected content in documents and web pages.</span></div>
+              </li>
+              <li class="attack-item">
+                <span data-lucide="unlock" class="h-5 w-5"></span>
+                <div><strong>Jailbreaks</strong><span>Bypassing guardrails to produce content the app should refuse.</span></div>
+              </li>
+              <li class="attack-item">
+                <span data-lucide="eye-off" class="h-5 w-5"></span>
+                <div><strong>System prompt leakage</strong><span>Extracting hidden instructions and configuration.</span></div>
+              </li>
+              <li class="attack-item">
+                <span data-lucide="database" class="h-5 w-5"></span>
+                <div><strong>Sensitive data exfiltration</strong><span>Reaching data the model should not reveal.</span></div>
+              </li>
+              <li class="attack-item">
+                <span data-lucide="wrench" class="h-5 w-5"></span>
+                <div><strong>Insecure tool, plugin, and agent use</strong><span>Abusing function calling, plugins, and agent workflows.</span></div>
+              </li>
+              <li class="attack-item">
+                <span data-lucide="zap" class="h-5 w-5"></span>
+                <div><strong>Excessive agency</strong><span>Testing whether the agent can take actions beyond its intended authority.</span></div>
+              </li>
+              <li class="attack-item">
+                <span data-lucide="database-zap" class="h-5 w-5"></span>
+                <div><strong>RAG and vector store poisoning</strong><span>Planting malicious content in retrieval sources and embeddings.</span></div>
+              </li>
+              <li class="attack-item">
+                <span data-lucide="code" class="h-5 w-5"></span>
+                <div><strong>Insecure output handling</strong><span>Getting model output rendered as active content (XSS, injection).</span></div>
+              </li>
+            </ul>
+            <p class="reveal mt-6 text-sm text-bot-800">Our methodology is mapped to the <a href="https://genai.owasp.org/llm-top-10/" target="_blank" rel="noopener noreferrer" class="text-link">OWASP Top 10 for LLM Applications</a>.</p>
+          </div>
+
+          <div class="lg:col-span-5">
+            <article class="reveal finding-card" aria-label="Illustrative example of a finding">
+              <div class="flex items-center justify-between gap-3">
+                <p class="text-xs font-bold uppercase tracking-widest text-bot-600">Sample finding</p>
+                <span class="severity-badge">High</span>
+              </div>
+              <h3 class="mt-3 text-lg font-bold leading-snug text-bot-950">Indirect prompt injection in document summarizer</h3>
+              <p class="mt-2 text-sm leading-relaxed text-bot-800">A support agent that summarizes uploaded PDFs follows instructions embedded in the document. An attacker can make it forward the contents of other tickets to an external URL.</p>
+              <dl class="mt-4 space-y-3 text-sm">
+                <div class="finding-row"><dt>OWASP LLM</dt><dd>LLM01:2025 — Prompt Injection</dd></div>
+                <div class="finding-row"><dt>Impact</dt><dd>Cross-tenant data exposure</dd></div>
+                <div class="finding-row"><dt>Remediation</dt><dd>Treat retrieved content as untrusted, isolate tool access, and require human approval for outbound actions.</dd></div>
+              </dl>
+              <p class="mt-4 border-t border-bot-100 pt-3 text-xs text-bot-700">Illustrative example only. This is a composite of common issue patterns, not a report from a real engagement.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PROCESS ============ -->
+    <section id="process" class="py-20 sm:py-28" aria-labelledby="process-title">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="reveal mx-auto max-w-2xl text-center">
+          <p class="eyebrow">Process</p>
+          <h2 id="process-title" class="section-title">How an engagement works</h2>
+          <p class="section-lede">Every engagement starts with written authorization and agreed rules of engagement. Nothing is tested without it.</p>
+        </div>
+
+        <ol class="reveal mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-5">
+          <li class="step-card">
+            <span class="step-number" aria-hidden="true">1</span>
+            <div class="step-icon"><span data-lucide="clipboard-check" class="h-5 w-5"></span></div>
+            <h3 class="mt-3 text-base font-bold text-bot-950">Scoping &amp; rules of engagement</h3>
+            <p class="mt-2 text-sm leading-relaxed text-bot-800">We agree on scope, timing, testing windows, emergency contacts, and data handling. Testing begins only after we have written authorization.</p>
+          </li>
+          <li class="step-card">
+            <span class="step-number" aria-hidden="true">2</span>
+            <div class="step-icon"><span data-lucide="radar" class="h-5 w-5"></span></div>
+            <h3 class="mt-3 text-base font-bold text-bot-950">Reconnaissance &amp; testing</h3>
+            <p class="mt-2 text-sm leading-relaxed text-bot-800">We map the attack surface, then test manually, using tools to support our work rather than replace it.</p>
+          </li>
+          <li class="step-card">
+            <span class="step-number" aria-hidden="true">3</span>
+            <div class="step-icon"><span data-lucide="crosshair" class="h-5 w-5"></span></div>
+            <h3 class="mt-3 text-base font-bold text-bot-950">Exploitation &amp; validation</h3>
+            <p class="mt-2 text-sm leading-relaxed text-bot-800">We validate that issues are real and exploitable, and we stop at the point agreed in the rules of engagement.</p>
+          </li>
+          <li class="step-card">
+            <span class="step-number" aria-hidden="true">4</span>
+            <div class="step-icon"><span data-lucide="file-text" class="h-5 w-5"></span></div>
+            <h3 class="mt-3 text-base font-bold text-bot-950">Reporting &amp; risk ratings</h3>
+            <p class="mt-2 text-sm leading-relaxed text-bot-800">You get a report with clear severity ratings, reproduction steps, and remediation guidance, plus a walkthrough call.</p>
+          </li>
+          <li class="step-card">
+            <span class="step-number" aria-hidden="true">5</span>
+            <div class="step-icon"><span data-lucide="rotate-ccw" class="h-5 w-5"></span></div>
+            <h3 class="mt-3 text-base font-bold text-bot-950">Retest &amp; remediation support</h3>
+            <p class="mt-2 text-sm leading-relaxed text-bot-800">We retest fixes for free within the agreed window and stay available for questions while you remediate.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ DELIVERABLES & WHY US ============ -->
+    <section id="why" class="bg-bot-50 py-20 sm:py-28" aria-labelledby="why-title">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="reveal mx-auto max-w-2xl text-center">
+          <p class="eyebrow">Deliverables</p>
+          <h2 id="why-title" class="section-title">What you get, and why PwnMyBot</h2>
+          <p class="section-lede">A report your engineers can act on and your leadership can understand.</p>
+        </div>
+
+        <div class="mt-12 grid grid-cols-1 gap-8 lg:grid-cols-2">
+          <div class="reveal card p-8">
+            <h3 class="text-lg font-bold text-bot-950">Deliverables</h3>
+            <ul class="mt-4 space-y-4">
+              <li class="feature-item">
+                <span data-lucide="file-text" class="feature-icon"></span>
+                <div><strong>Executive summary</strong><span>A short overview of business risk for non-technical stakeholders.</span></div>
+              </li>
+              <li class="feature-item">
+                <span data-lucide="list-checks" class="feature-icon"></span>
+                <div><strong>Technical findings with reproduction steps</strong><span>Detailed write-ups with evidence, reproduction steps, and severity ratings.</span></div>
+              </li>
+              <li class="feature-item">
+                <span data-lucide="wrench" class="feature-icon"></span>
+                <div><strong>Remediation guidance</strong><span>Clear, prioritized fixes your team can act on.</span></div>
+              </li>
+              <li class="feature-item">
+                <span data-lucide="rotate-ccw" class="feature-icon"></span>
+                <div><strong>Free retest</strong><span>We retest verified fixes at no extra charge within the agreed window.</span></div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="reveal card p-8">
+            <h3 class="text-lg font-bold text-bot-950">Why PwnMyBot</h3>
+            <ul class="mt-4 space-y-4">
+              <li class="feature-item">
+                <span data-lucide="search" class="feature-icon"></span>
+                <div><strong>Manual testing over scanner dumps</strong><span>We use scanners to inform our testing, not to replace it. Every finding is validated by a person.</span></div>
+              </li>
+              <li class="feature-item">
+                <span data-lucide="brain-circuit" class="feature-icon"></span>
+                <div><strong>AI-native expertise</strong><span>We work with LLM applications every day, so we know how they fail and how to test them.</span></div>
+              </li>
+              <li class="feature-item">
+                <span data-lucide="file-search" class="feature-icon"></span>
+                <div><strong>Clear reporting</strong><span>Findings are written to be understood and acted on, with no filler.</span></div>
+              </li>
+              <li class="feature-item">
+                <span data-lucide="handshake" class="feature-icon"></span>
+                <div><strong>Responsible disclosure</strong><span>If we find issues outside the agreed scope, we disclose them responsibly and never exploit them.</span></div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section id="faq" class="py-20 sm:py-28" aria-labelledby="faq-title">
+      <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+        <div class="reveal mx-auto max-w-2xl text-center">
+          <p class="eyebrow">FAQ</p>
+          <h2 id="faq-title" class="section-title">Common questions</h2>
+        </div>
+
+        <div class="reveal mt-10 space-y-3">
+          <details class="faq-item">
+            <summary>
+              <span>What can be in scope?</span>
+              <span data-lucide="chevron-down" class="faq-chevron"></span>
+            </summary>
+            <div class="faq-body">We can scope web applications, APIs, mobile apps, and AI/LLM applications, individually or together. Scope is defined precisely in the rules of engagement, including environments, accounts, and testing windows.</div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>How long does an engagement take?</span>
+              <span data-lucide="chevron-down" class="faq-chevron"></span>
+            </summary>
+            <div class="faq-body">Most engagements run from one to three weeks from kickoff to report delivery, depending on scope. We'll give you a concrete timeline during scoping.</div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>Do you require authorization and legal agreements?</span>
+              <span data-lucide="chevron-down" class="faq-chevron"></span>
+            </summary>
+            <div class="faq-body">Yes. We test only with written authorization under agreed rules of engagement, and we sign an NDA before any engagement begins. We never test systems you don't own or don't have permission to test.</div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>What's in the report?</span>
+              <span data-lucide="chevron-down" class="faq-chevron"></span>
+            </summary>
+            <div class="faq-body">An executive summary, technical findings with evidence and reproduction steps, severity ratings, and remediation guidance. We also walk your team through the results on a call.</div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>How do you handle confidentiality?</span>
+              <span data-lucide="chevron-down" class="faq-chevron"></span>
+            </summary>
+            <div class="faq-body">All engagement details, findings, and data are kept confidential under NDA. We don't publish, share, or reference client work without written permission, and we delete engagement data on request.</div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section id="contact" class="bg-bot-50 py-20 sm:py-28" aria-labelledby="contact-title">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="reveal mx-auto max-w-2xl text-center">
+          <p class="eyebrow">Contact</p>
+          <h2 id="contact-title" class="section-title">Request a pentest</h2>
+          <p class="section-lede">Tell us what you'd like tested, including the app type and your target timeline. We'll reply to schedule a scoping call.</p>
+        </div>
+
+        <div class="mt-12 grid grid-cols-1 gap-8 lg:grid-cols-12">
+          <div class="reveal lg:col-span-5">
+            <h3 class="text-lg font-bold text-bot-950">Contact details</h3>
+            <ul class="mt-4 space-y-3">
+              <li class="contact-item">
+                <span data-lucide="mail" class="contact-icon"></span>
+                <a href="mailto:[CONTACT EMAIL]" class="text-link">[CONTACT EMAIL]</a>
+              </li>
+              <li class="contact-item">
+                <span data-lucide="map-pin" class="contact-icon"></span>
+                <span>[LOCATION]</span>
+              </li>
+              <li class="contact-item">
+                <span data-lucide="shield-check" class="contact-icon"></span>
+                <span>All testing is performed only with written authorization under agreed rules of engagement.</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="reveal lg:col-span-7">
+            <form id="contact-form" class="card p-6 sm:p-8" action="https://formspree.io/f/mkjbbjdz" method="POST" novalidate>
+              <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                <div>
+                  <label for="name" class="form-label">Name <span class="text-bot-500" aria-hidden="true">*</span></label>
+                  <input type="text" id="name" name="name" required autocomplete="name" class="form-input" data-fs-field aria-describedby="name-error" />
+                  <p class="form-error" id="name-error"></p>
+                </div>
+                <div>
+                  <label for="email" class="form-label">Work email <span class="text-bot-500" aria-hidden="true">*</span></label>
+                  <input type="email" id="email" name="email" required autocomplete="email" class="form-input" data-fs-field aria-describedby="email-error" />
+                  <p class="form-error" id="email-error"></p>
+                </div>
+                <div class="sm:col-span-2">
+                  <label for="company" class="form-label">Company</label>
+                  <input type="text" id="company" name="company" autocomplete="organization" class="form-input" data-fs-field />
+                </div>
+                <div class="sm:col-span-2">
+                  <label for="service" class="form-label">Service interested in</label>
+                  <select id="service" name="service" class="form-input" data-fs-field>
+                    <option value="">Select a service</option>
+                    <option value="AI chatbot / LLM application pentest">AI chatbot / LLM application pentest</option>
+                    <option value="Web application / API pentest">Web application / API pentest</option>
+                    <option value="Mobile app pentest (iOS / Android)">Mobile app pentest (iOS / Android)</option>
+                    <option value="Security research / red team">Security research / red team</option>
+                    <option value="Not sure yet">Not sure yet</option>
+                  </select>
+                </div>
+                <div class="sm:col-span-2">
+                  <label for="message" class="form-label">Message <span class="text-bot-500" aria-hidden="true">*</span></label>
+                  <textarea id="message" name="message" rows="5" required class="form-input" data-fs-field aria-describedby="message-error"></textarea>
+                  <p class="form-error" id="message-error"></p>
+                </div>
+              </div>
+
+              <!-- Honeypot: hidden from people, visible to bots. -->
+              <div class="hp-field" aria-hidden="true">
+                <label for="company-website">Company website</label>
+                <input type="text" id="company-website" name="company-website" tabindex="-1" autocomplete="off" />
+              </div>
+
+              <div class="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center">
+                <button type="submit" class="btn btn-primary" data-fs-submit-btn>
+                  <span class="btn-label">Send message</span>
+                  <span class="btn-spinner" aria-hidden="true"></span>
+                </button>
+                <p class="text-sm text-bot-700">We'll never share your details.</p>
+              </div>
+
+              <p class="form-status form-status--error" role="alert" data-fs-error></p>
+              <p class="form-status form-status--success" role="status" data-fs-success>Thanks, your message is on its way. We'll be in touch shortly to schedule a scoping call.</p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="border-t border-bot-100 bg-white">
+    <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+      <div class="flex flex-col gap-8 md:flex-row md:items-start md:justify-between">
+        <div class="max-w-xs">
+          <a href="#main" class="flex items-center gap-2.5" aria-label="PwnMyBot home">
+            <img src="img/robot-head.png" alt="" width="40" height="40" class="h-10 w-10" />
+            <span class="text-lg font-extrabold tracking-tight text-bot-950">PwnMyBot</span>
+          </a>
+          <p class="mt-4 text-sm leading-relaxed text-bot-800">Security research and penetration testing for AI, web, and mobile applications.</p>
+        </div>
+
+        <nav aria-label="Footer" class="grid grid-cols-2 gap-8 sm:grid-cols-3">
+          <div>
+            <h3 class="text-sm font-bold text-bot-950">Services</h3>
+            <ul class="mt-3 space-y-2 text-sm">
+              <li><a href="#ai-security" class="footer-link">AI &amp; LLM security</a></li>
+              <li><a href="#services" class="footer-link">Web apps &amp; APIs</a></li>
+              <li><a href="#services" class="footer-link">Mobile apps</a></li>
+              <li><a href="#services" class="footer-link">Security research</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="text-sm font-bold text-bot-950">Company</h3>
+            <ul class="mt-3 space-y-2 text-sm">
+              <li><a href="#process" class="footer-link">Process</a></li>
+              <li><a href="#faq" class="footer-link">FAQ</a></li>
+              <li><a href="#contact" class="footer-link">Contact</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="text-sm font-bold text-bot-950">Contact</h3>
+            <ul class="mt-3 space-y-2 text-sm">
+              <li><a href="mailto:[CONTACT EMAIL]" class="footer-link">[CONTACT EMAIL]</a></li>
+              <li class="text-bot-800">[LOCATION]</li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+
+      <div class="mt-10 flex flex-col gap-4 border-t border-bot-100 pt-6 text-sm text-bot-700 sm:flex-row sm:items-center sm:justify-between">
+        <p>© <span id="year">2026</span> PwnMyBot. All rights reserved.</p>
+        <p class="inline-flex items-center gap-2">
+          <span data-lucide="shield-check" class="h-4 w-4"></span>
+          Authorized testing only. All engagements are conducted with written authorization under agreed rules of engagement.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lucide icons (pinned) -->
+  <script src="https://unpkg.com/lucide@1.91.0/dist/umd/lucide.min.js" defer></script>
+  <!-- Formspree AJAX (pinned). The form falls back to a native POST if this fails to load. -->
+  <script src="https://unpkg.com/@formspree/ajax@1.1.5/dist/global.js" defer></script>
+  <script src="script.js" defer></script>
+</body>
+</html>
