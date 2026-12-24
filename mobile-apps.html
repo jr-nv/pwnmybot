@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- SEO -->
+  <title>Mobile App Penetration Testing | PwnMyBot</title>
+  <meta name="description" content="PwnMyBot tests iOS and Android apps for on-device data exposure, weak session handling, and backend permission gaps. Get clear findings and prioritized fixes." />
+  <link rel="canonical" href="https://pwnmybot.github.io/mobile-apps.html" />
+  <meta name="robots" content="index, follow" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="PwnMyBot" />
+  <meta property="og:title" content="Mobile App Penetration Testing | PwnMyBot" />
+  <meta property="og:description" content="PwnMyBot tests iOS and Android apps for on-device data exposure, weak session handling, and backend permission gaps. Get clear findings and prioritized fixes." />
+  <meta property="og:url" content="https://pwnmybot.github.io/mobile-apps.html" />
+  <meta property="og:image" content="https://pwnmybot.github.io/img/robot.png" />
+  <meta property="og:image:alt" content="PwnMyBot mascot: a friendly retro robot with a key in his chest" />
+
+  <!-- Twitter card -->
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Mobile App Penetration Testing | PwnMyBot" />
+  <meta name="twitter:description" content="PwnMyBot tests iOS and Android apps for on-device data exposure, weak session handling, and backend permission gaps. Get clear findings and prioritized fixes." />
+  <meta name="twitter:image" content="https://pwnmybot.github.io/img/robot.png" />
+  <meta name="twitter:image:alt" content="PwnMyBot mascot: a friendly retro robot with a key in his chest" />
+
+  <!-- Icons -->
+  <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="64x64" href="img/favicon-64.png" />
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png" />
+
+  <!-- Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" />
+
+  <!-- Tailwind CSS via CDN (Play CDN). The custom "bot" palette is defined below. -->
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    // Custom palette: "bot" — soft light blue, 50 (palest) to 950 (deepest).
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            bot: {
+              50: '#F2F9FC',
+              100: '#E3F1F8',
+              200: '#C5E3EF',
+              300: '#9CCFE0',
+              400: '#74B9D1',
+              500: '#4F9FBC',
+              600: '#3B82A3',
+              700: '#33688A',
+              800: '#2E5672',
+              900: '#1F3D54',
+              950: '#12293A'
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Custom CSS layered on Tailwind -->
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- Structured data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": "Mobile application penetration testing (iOS and Android)",
+    "serviceType": "Penetration testing",
+    "description": "Manual penetration testing of iOS and Android apps for on-device data storage, authentication and session handling, network communications, and backend access controls.",
+    "url": "https://pwnmybot.github.io/mobile-apps.html",
+    "provider": {
+      "@type": "ProfessionalService",
+      "name": "PwnMyBot",
+      "url": "https://pwnmybot.github.io/"
+    },
+    "areaServed": "Worldwide"
+  }
+  </script>
+</head>
+
+<body class="bg-white font-sans text-bot-900 antialiased">
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <!-- ============ NAVBAR ============ -->
+  <header id="site-header" class="fixed inset-x-0 top-0 z-50">
+    <nav id="site-nav" aria-label="Main" class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
+      <a href="index.html" class="flex items-center gap-2.5" aria-label="PwnMyBot home">
+        <img src="img/robot-head.png" alt="" width="40" height="40" class="h-10 w-10" />
+        <span class="text-lg font-extrabold tracking-tight text-bot-950">PwnMyBot</span>
+      </a>
+
+      <div class="hidden items-center gap-1 md:flex">
+        <a href="services.html" class="nav-link">Services</a>
+        <a href="ai-pentesting.html" class="nav-link">AI Security</a>
+        <a href="web-apps.html" class="nav-link">Web Apps</a>
+        <a href="mobile-apps.html" class="nav-link">Mobile Apps</a>
+        <a href="red-teaming.html" class="nav-link">Red Teaming</a>
+        <a href="index.html#contact" class="nav-link">Contact</a>
+      </div>
+
+      <div class="hidden md:block">
+        <a href="index.html#contact" class="btn btn-primary btn-sm">Get a Quote</a>
+      </div>
+
+      <button type="button" id="menu-toggle" class="inline-flex items-center justify-center rounded-lg p-2 text-bot-800 hover:bg-bot-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-bot-500 md:hidden" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+        <span data-lucide="menu" class="block h-6 w-6"></span>
+      </button>
+    </nav>
+
+    <div id="mobile-menu" class="hidden md:hidden">
+      <div class="mx-4 mb-4 rounded-2xl border border-bot-100 bg-white px-4 py-3 shadow-lg">
+        <ul class="flex flex-col gap-1">
+          <li><a href="services.html" class="mobile-link">Services</a></li>
+          <li><a href="ai-pentesting.html" class="mobile-link">AI Security</a></li>
+          <li><a href="web-apps.html" class="mobile-link">Web Apps</a></li>
+          <li><a href="mobile-apps.html" class="mobile-link">Mobile Apps</a></li>
+          <li><a href="red-teaming.html" class="mobile-link">Red Teaming</a></li>
+          <li><a href="index.html#contact" class="mobile-link">Contact</a></li>
+          <li class="pt-2"><a href="index.html#contact" class="btn btn-primary w-full">Get a Quote</a></li>
+        </ul>
+      </div>
+    </div>
+  </header>
+
+    <main id="main">
+    <!-- ============ WHAT WE TEST ============ -->
+    <section id="scope" class="py-20 sm:py-28" aria-labelledby="scope-title">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="reveal mx-auto max-w-2xl text-center">
+          <p class="eyebrow">Mobile Apps</p>
+          <h2 id="scope-title" class="section-title">Protect what your app stores, sends, and lets users do.</h2>
+          <p class="section-lede">PwnMyBot tests iOS and Android apps for security weaknesses on the device and in the services they connect to. We check what sensitive data stays on the phone, what happens when a session ends, and whether the backend enforces the same permissions as the app.</p>
+        </div>
+
+        <div class="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <article class="reveal card p-6">
+            <div class="card-icon"><span data-lucide="hard-drive" class="h-6 w-6"></span></div>
+            <h3 class="mt-5 text-lg font-bold text-bot-950">On-device storage &amp; privacy</h3>
+            <p class="mt-3 text-sm leading-relaxed text-bot-800">We check whether sensitive information is left in local files, caches, logs, or backups, and what remains on the device after sign-out.</p>
+          </article>
+
+          <article class="reveal card p-6">
+            <div class="card-icon"><span data-lucide="log-in" class="h-6 w-6"></span></div>
+            <h3 class="mt-5 text-lg font-bold text-bot-950">Sign-in &amp; session security</h3>
+            <p class="mt-3 text-sm leading-relaxed text-bot-800">We assess how the app handles authentication, session expiry, account switching, and sign-out. Where the app uses biometrics, we check which actions they protect and what happens when users fall back to another sign-in method.</p>
+          </article>
+
+          <article class="reveal card p-6">
+            <div class="card-icon"><span data-lucide="network" class="h-6 w-6"></span></div>
+            <h3 class="mt-5 text-lg font-bold text-bot-950">Network communications</h3>
+            <p class="mt-3 text-sm leading-relaxed text-bot-800">We review how the app protects data in transit, including whether it validates server connections and handles connection failures securely.</p>
+          </article>
+
+          <article class="reveal card p-6">
+            <div class="card-icon"><span data-lucide="plug" class="h-6 w-6"></span></div>
+            <h3 class="mt-5 text-lg font-bold text-bot-950">Mobile APIs &amp; access controls</h3>
+            <p class="mt-3 text-sm leading-relaxed text-bot-800">We check whether the backend verifies who can view records, change settings, or perform sensitive actions instead of relying on what the app shows or hides.</p>
+          </article>
+
+          <article class="reveal card p-6">
+            <div class="card-icon"><span data-lucide="link" class="h-6 w-6"></span></div>
+            <h3 class="mt-5 text-lg font-bold text-bot-950">Deep links &amp; platform integrations</h3>
+            <p class="mt-3 text-sm leading-relaxed text-bot-800">We assess how the app handles links from emails, messages, and web pages, as well as how it shares data with other apps and uses device permissions.</p>
+          </article>
+
+          <article class="reveal card p-6">
+            <div class="card-icon"><span data-lucide="package-check" class="h-6 w-6"></span></div>
+            <h3 class="mt-5 text-lg font-bold text-bot-950">Release configuration &amp; bundled components</h3>
+            <p class="mt-3 text-sm leading-relaxed text-bot-800">We look for sensitive values, debug settings, and test features that shouldn’t ship. We also review the security implications of third-party SDKs within the agreed scope.</p>
+          </article>
+        </div>
+
+        <p class="reveal mx-auto mt-10 max-w-3xl text-center text-sm text-bot-800">
+          <strong class="font-bold text-bot-950">Good fit for:</strong>
+          Consumer apps · Enterprise mobile apps · Healthcare and financial apps · Field-service apps · Cross-platform apps shipping to iOS and Android
+        </p>
+      </div>
+    </section>
+
+    <!-- ============ SAMPLE FINDING ============ -->
+    <section id="sample" class="bg-bot-50 py-20 sm:py-28" aria-labelledby="sample-title">
+      <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+        <div class="reveal mx-auto max-w-2xl text-center">
+          <p class="eyebrow">Sample finding</p>
+          <h2 id="sample-title" class="section-title">See what a finding looks like.</h2>
+        </div>
+
+        <article class="reveal finding-card mt-12 p-6 sm:p-8" aria-labelledby="sample-finding-title">
+          <p class="text-xs font-bold uppercase tracking-widest text-bot-600">Illustrative finding · Fictional example</p>
+          <h3 id="sample-finding-title" class="mt-3 text-xl font-bold leading-snug text-bot-950">Signing out leaves customer documents on the device.</h3>
+
+          <div class="mt-6 space-y-5 text-sm leading-relaxed text-bot-800">
+            <div>
+              <h4 class="font-bold text-bot-950">What went wrong</h4>
+              <p class="mt-1">The app clears the user’s session at sign-out but retains downloaded documents in its local cache. A different user who signs in on the same device can still see those documents in the app’s recent files.</p>
+            </div>
+            <div>
+              <h4 class="font-bold text-bot-950">Why it matters</h4>
+              <p class="mt-1">On a shared phone or tablet, signing out should end access to the previous user’s information. Here, documents remain visible across accounts even though the original session has ended.</p>
+            </div>
+            <div>
+              <h4 class="font-bold text-bot-950">What to fix</h4>
+              <p class="mt-1">Remove sensitive cached files at sign-out, keep local data isolated by account, and add a regression test that verifies one user can’t see another user’s documents after switching accounts.</p>
+            </div>
+          </div>
+
+          <p class="mt-6 border-t border-bot-100 pt-3 text-xs text-bot-700">Fictional example showing the report format. Not a client engagement.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ PROCESS ============ -->
+    <section id="process" class="py-20 sm:py-28" aria-labelledby="process-title">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="reveal mx-auto max-w-2xl text-center">
+          <p class="eyebrow">How an engagement works</p>
+          <h2 id="process-title" class="section-title">Get findings your mobile and backend teams can act on.</h2>
+        </div>
+
+        <ol class="reveal mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <li class="step-card">
+            <span class="step-number" aria-hidden="true">1</span>
+            <div class="step-icon"><span data-lucide="clipboard-check" class="h-5 w-5"></span></div>
+            <h3 class="mt-3 text-base font-bold text-bot-950">Agree on the scope</h3>
+            <p class="mt-2 text-sm leading-relaxed text-bot-800">We define which platforms, builds, environments, user roles, and connected APIs are in scope. Testing starts only after written authorization and agreement on the rules of engagement.</p>
+          </li>
+          <li class="step-card">
+            <span class="step-number" aria-hidden="true">2</span>
+            <div class="step-icon"><span data-lucide="radar" class="h-5 w-5"></span></div>
+            <h3 class="mt-3 text-base font-bold text-bot-950">Assess the agreed builds</h3>
+            <p class="mt-2 text-sm leading-relaxed text-bot-800">We review how the app handles data on the device, communicates with its backend, and enforces permissions across key workflows. When both platforms are in scope, we report which findings affect iOS, Android, or both.</p>
+          </li>
+          <li class="step-card">
+            <span class="step-number" aria-hidden="true">3</span>
+            <div class="step-icon"><span data-lucide="file-text" class="h-5 w-5"></span></div>
+            <h3 class="mt-3 text-base font-bold text-bot-950">Review the findings together</h3>
+            <p class="mt-2 text-sm leading-relaxed text-bot-800">You get an executive summary and a technical report with evidence, severity ratings, and prioritized fixes. We explain which issues belong in the mobile app, which need a backend change, and what to address before release.</p>
+          </li>
+          <li class="step-card">
+            <span class="step-number" aria-hidden="true">4</span>
+            <div class="step-icon"><span data-lucide="rotate-ccw" class="h-5 w-5"></span></div>
+            <h3 class="mt-3 text-base font-bold text-bot-950">Verify the fixes</h3>
+            <p class="mt-2 text-sm leading-relaxed text-bot-800">One retest of reported findings is included at no extra charge within the agreed window.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section id="faq" class="bg-bot-50 py-20 sm:py-28" aria-labelledby="faq-title">
+      <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+        <div class="reveal mx-auto max-w-2xl text-center">
+          <p class="eyebrow">FAQ</p>
+          <h2 id="faq-title" class="section-title">Frequently asked questions</h2>
+        </div>
+
+        <div class="reveal mt-10 space-y-3">
+          <details class="faq-item">
+            <summary>
+              <span>Do we need to test both iOS and Android?</span>
+              <span data-lucide="chevron-down" class="faq-chevron"></span>
+            </summary>
+            <div class="faq-body">Not necessarily. We can scope one platform or both. If you ship both, a shared codebase doesn’t guarantee identical behavior: storage, permissions, deep links, and native integrations can differ by platform.</div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>Can you test a build before it goes live?</span>
+              <span data-lucide="chevron-down" class="faq-chevron"></span>
+            </summary>
+            <div class="faq-body">Yes. A release candidate connected to a representative staging environment is a good starting point. We’ll agree on how to access the build and clarify any differences from the version you plan to ship.</div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>Is the backend API included?</span>
+              <span data-lucide="chevron-down" class="faq-chevron"></span>
+            </summary>
+            <div class="faq-body">Only if it’s in the agreed scope. We can focus on the mobile app or include the APIs it uses. If you want to know whether the server independently enforces account permissions, put those API workflows in scope.</div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>Do you need the source code?</span>
+              <span data-lucide="chevron-down" class="faq-chevron"></span>
+            </summary>
+            <div class="faq-body">Not always. We can start with an installable build and appropriate test accounts. If source access would help assess a specific area, we’ll discuss that during scoping.</div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>How much does a test cost, and how long does it take?</span>
+              <span data-lucide="chevron-down" class="faq-chevron"></span>
+            </summary>
+            <div class="faq-body">That depends on the platforms, builds, user roles, and workflows in scope, as well as whether backend API testing is included. We’ll propose a scope, timeline, and quote before work begins.</div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section id="contact" class="py-20 sm:py-28" aria-labelledby="contact-title">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 gap-8 lg:grid-cols-12">
+          <div class="reveal lg:col-span-5">
+            <p class="eyebrow">Contact</p>
+            <h2 id="contact-title" class="mt-3 text-3xl font-black leading-tight tracking-tight text-bot-950 sm:text-4xl">Tell us what’s shipping, and what needs to stay protected.</h2>
+            <p class="mt-5 text-base leading-relaxed text-bot-800">Planning an app launch, adding payments, or changing how users sign in? Tell us which platforms you ship on, what the app handles, and when you need results. A short overview is enough to start.</p>
+            <p class="mt-4 text-sm text-bot-700">Please don’t include app builds, credentials, signing keys, or customer data in your inquiry. We’ll agree on how to share materials during scoping.</p>
+            <ul class="mt-6 space-y-3">
+              <li class="contact-item">
+                <span data-lucide="mail" class="contact-icon"></span>
+                <a href="mailto:[CONTACT EMAIL]" class="text-link">[CONTACT EMAIL]</a>
+              </li>
+              <li class="contact-item">
+                <span data-lucide="shield-check" class="contact-icon"></span>
+                <span>All testing is performed only with written authorization under agreed rules of engagement.</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="reveal lg:col-span-7">
+            <form id="contact-form" class="card p-6 sm:p-8" action="https://formspree.io/f/mkjbbjdz" method="POST" novalidate>
+              <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                <div>
+                  <label for="name" class="form-label">Name <span class="text-bot-500" aria-hidden="true">*</span></label>
+                  <input type="text" id="name" name="name" required autocomplete="name" class="form-input" data-fs-field aria-describedby="name-error" />
+                  <p class="form-error" id="name-error"></p>
+                </div>
+                <div>
+                  <label for="email" class="form-label">Work email <span class="text-bot-500" aria-hidden="true">*</span></label>
+                  <input type="email" id="email" name="email" required autocomplete="email" class="form-input" data-fs-field aria-describedby="email-error" />
+                  <p class="form-error" id="email-error"></p>
+                </div>
+                <div class="sm:col-span-2">
+                  <label for="company" class="form-label">Company</label>
+                  <input type="text" id="company" name="company" autocomplete="organization" class="form-input" data-fs-field />
+                </div>
+                <div class="sm:col-span-2">
+                  <label for="service" class="form-label">Service interested in</label>
+                  <select id="service" name="service" class="form-input" data-fs-field>
+                    <option value="">Select a service</option>
+                    <option value="AI chatbot / LLM application pentest">AI chatbot / LLM application pentest</option>
+                    <option value="Web application / API pentest">Web application / API pentest</option>
+                    <option value="Mobile app pentest (iOS / Android)">Mobile app pentest (iOS / Android)</option>
+                    <option value="Security research / red team">Security research / red team</option>
+                    <option value="Not sure yet">Not sure yet</option>
+                  </select>
+                </div>
+                <div class="sm:col-span-2">
+                  <label for="message" class="form-label">Message <span class="text-bot-500" aria-hidden="true">*</span></label>
+                  <textarea id="message" name="message" rows="5" required class="form-input" data-fs-field aria-describedby="message-error"></textarea>
+                  <p class="form-error" id="message-error"></p>
+                </div>
+              </div>
+
+              <!-- Honeypot: hidden from people, visible to bots. -->
+              <div class="hp-field" aria-hidden="true">
+                <label for="company-website">Company website</label>
+                <input type="text" id="company-website" name="company-website" tabindex="-1" autocomplete="off" />
+              </div>
+
+              <div class="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center">
+                <button type="submit" class="btn btn-primary" data-fs-submit-btn>
+                  <span class="btn-label">Send message</span>
+                  <span class="btn-spinner" aria-hidden="true"></span>
+                </button>
+                <p class="text-sm text-bot-700">We'll never share your details.</p>
+              </div>
+
+              <p class="form-status form-status--error" role="alert" data-fs-error></p>
+              <p class="form-status form-status--success" role="status" data-fs-success>Thanks, your message is on its way. We'll be in touch shortly to schedule a scoping call.</p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="border-t border-bot-100 bg-white">
+    <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+      <div class="flex flex-col gap-8 md:flex-row md:items-start md:justify-between">
+        <div class="max-w-xs">
+          <a href="index.html" class="flex items-center gap-2.5" aria-label="PwnMyBot home">
+            <img src="img/robot-head.png" alt="" width="40" height="40" class="h-10 w-10" />
+            <span class="text-lg font-extrabold tracking-tight text-bot-950">PwnMyBot</span>
+          </a>
+          <p class="mt-4 text-sm leading-relaxed text-bot-800">Security research and penetration testing for AI, web, and mobile applications.</p>
+        </div>
+
+        <nav aria-label="Footer" class="grid grid-cols-2 gap-8 sm:grid-cols-3">
+          <div>
+            <h3 class="text-sm font-bold text-bot-950">Services</h3>
+            <ul class="mt-3 space-y-2 text-sm">
+              <li><a href="#scope" class="footer-link">What we test</a></li>
+              <li><a href="#sample" class="footer-link">Sample finding</a></li>
+              <li><a href="services.html" class="footer-link">All services</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="text-sm font-bold text-bot-950">Company</h3>
+            <ul class="mt-3 space-y-2 text-sm">
+              <li><a href="#process" class="footer-link">Process</a></li>
+              <li><a href="#faq" class="footer-link">FAQ</a></li>
+              <li><a href="#contact" class="footer-link">Contact</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="text-sm font-bold text-bot-950">Contact</h3>
+            <ul class="mt-3 space-y-2 text-sm">
+              <li><a href="mailto:[CONTACT EMAIL]" class="footer-link">[CONTACT EMAIL]</a></li>
+              <li class="text-bot-800">[LOCATION]</li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+
+      <div class="mt-10 flex flex-col gap-4 border-t border-bot-100 pt-6 text-sm text-bot-700 sm:flex-row sm:items-center sm:justify-between">
+        <p>© 2026 PwnMyBot. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lucide icons (pinned) -->
+  <script src="https://unpkg.com/lucide@1.91.0/dist/umd/lucide.min.js" defer></script>
+  <!-- Formspree AJAX (pinned). The form falls back to a native POST if this fails to load. -->
+  <script src="https://unpkg.com/@formspree/ajax@1.1.5/dist/global.js" defer></script>
+  <script src="script.js" defer></script>
+</body>
+</html>
